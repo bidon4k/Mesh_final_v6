@@ -1,3 +1,3 @@
 
 [tool.vercel]
-entrypoint = "mesh_api:app"
+entrypoint = "app:app"
