@@ -1,0 +1,67 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNFEwKLPQKbdrmntXHzvhrp",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/bidon4k/Mesh_final_v6/blob/main/Mesh-final-v6.5\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_BvLaUcD-bXN",
+        "outputId": "a607be0b-0624-414b-833a-fff8291d6ddb"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Придумай пароль для MESH MASTER: ··········\n",
+            "\n",
+            "ТВОЙ ХЕШ:\n",
+            "$argon2id$v=19$m=65536,t=3,p=4$CT1nCNqG352fpIsetpLm2Q$2zD0BGaNT/CpoBtKpDO+SAHIWnSSh0iFcfWTxZiUx3U\n"
+          ]
+        }
+      ],
+      "source": [
+        "!pip -q install \"pwdlib[argon2]\"\n",
+        "\n",
+        "from getpass import getpass\n",
+        "from pwdlib import PasswordHash\n",
+        "\n",
+        "password = getpass(\"Придумай пароль для MESH MASTER: \")\n",
+        "password_hash = PasswordHash.recommended().hash(password)\n",
+        "\n",
+        "print(\"\\nТВОЙ ХЕШ:\")\n",
+        "print(password_hash)\n",
+        "\n",
+        "password = None"
+      ]
+    }
+  ]
+}
